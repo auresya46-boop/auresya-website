@@ -1,0 +1,428 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | AURESYA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F5EFE5;
+  --beige: #E8D8C3;
+  --taupe: #B99A7A;
+  --coffee: #493222;
+  --gold: #C6A66B;
+  --white: #FFFCF7;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--coffee);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dfd1bf;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 4px;
+  text-decoration: none;
+  color: var(--coffee);
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--coffee);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--gold);
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 65px 25px 90px;
+}
+
+.symbol {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 26px;
+  margin: 0 auto 22px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.intro small {
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--taupe);
+}
+
+.intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 66px);
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.intro p {
+  color: #8b7561;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.form-box {
+  background: var(--white);
+  border: 1px solid #e8dccd;
+  padding: 45px;
+  border-radius: 8px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--coffee);
+}
+
+.field label span {
+  color: #a78c70;
+  direction: rtl;
+  letter-spacing: 0;
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #d9c8b4;
+  background: #FAF6F0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--coffee);
+  outline: none;
+  transition: .3s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #b6a493;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+  background: #fffdf9;
+  box-shadow: 0 0 0 3px rgba(198,166,107,0.13);
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+.optional {
+  color: #a78c70;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.submit-btn {
+  margin-top: 30px;
+  padding: 17px 30px;
+  background: var(--coffee);
+  color: var(--cream);
+  border: 1px solid var(--coffee);
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.note {
+  margin-top: 18px;
+  color: #a18b76;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.contact-email {
+  text-align: center;
+  margin-top: 45px;
+  font-size: 13px;
+}
+
+.contact-email a {
+  color: var(--coffee);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 4px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #dfd1bf;
+  color: #9b856e;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  nav a {
+    font-size: 9px;
+  }
+
+  .container {
+    padding: 45px 16px 65px;
+  }
+
+  .form-box {
+    padding: 25px 18px;
+  }
+
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    AURESYA <span>ⵣ</span>
+  </a>
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="services.html">SERVICES</a>
+    <a href="portfolio.html">PORTFOLIO</a>
+    <a href="contact.html" class="active">CONTACT</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <div class="symbol">ⵣ</div>
+
+    <small>LET'S CREATE SOMETHING MEANINGFUL</small>
+
+    <h1>Get in Touch.</h1>
+
+    <p>
+      Have a project in mind? Tell us about it.<br>
+      We'd love to hear from you.
+    </p>
+  </div>
+
+  <div class="form-box">
+
+    <form id="contactForm"
+      action="https://formsubmit.co/204053702e9e10312b58b1f1af4899a8"
+      method="POST">
+
+      <input type="hidden" name="_subject" value="New AURESYA Website Inquiry">
+      <input type="hidden" name="_captcha" value="true">
+
+      <h2 class="section-title">Personal Information</h2>
+
+      <div class="fields">
+
+        <div class="field">
+          <label>FIRST NAME <span>الاسم</span></label>
+          <input type="text" name="first_name"
+            placeholder="Your first name" required>
+        </div>
+
+        <div class="field">
+          <label>LAST NAME <span>اللقب</span></label>
+          <input type="text" name="last_name"
+            placeholder="Your last name" required>
+        </div>
+
+        <div class="field">
+          <label>EMAIL ADDRESS <span>البريد الإلكتروني</span></label>
+          <input type="email" name="email"
+            placeholder="example@email.com" required>
+        </div>
+
+        <div class="field">
+          <label>WHATSAPP NUMBER <span>رقم واتساب</span></label>
+          <input type="tel" name="whatsapp"
+            placeholder="+213 ...">
+          <small class="optional">Optional / اختياري</small>
+        </div>
+
+      </div>
+
+      <h2 class="section-title" style="margin-top:45px;">
+        Project Details
+      </h2>
+
+      <div class="fields">
+
+        <div class="field full">
+          <label>SERVICE REQUIRED <span>الخدمة المطلوبة</span></label>
+
+          <select name="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option>Logo Design — 1,500 DZD</option>
+            <option>Brand Identity — 5,000 DZD</option>
+            <option>Social Media Design — 1,000 DZD</option>
+            <option>CV & Resume — 1,500 DZD</option>
+            <option>Presentations — 2,500 DZD</option>
+            <option>Website Design — 5,000 DZD</option>
+            <option>Creative Direction — Price depends on project</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>PROJECT TIMELINE <span>مدة إنجاز المشروع</span></label>
+
+          <select name="timeline" required>
+            <option value="" disabled selected>Choose your timeline</option>
+            <option>As soon as possible</option>
+            <option>Within one week</option>
+            <option>Within two weeks</option>
+            <option>Within one month</option>
+            <option>Flexible</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label>PROJECT DESCRIPTION <span>وصف المشروع</span></label>
+
+          <textarea name="message"
+            placeholder="Tell us about your project, ideas and expectations..."
+            required></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn">
+        SEND YOUR INQUIRY ↗
+      </button>
+
+      <p class="note">
+        Thank you for considering AURESYA.
+        Every project begins with an idea.
+      </p>
+
+    </form>
+
+  </div>
+
+  <div class="contact-email">
+    Or contact us directly:<br><br>
+
+    <a href="mailto:auresya46@gmail.com">
+      auresya46@gmail.com
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 AURESYA — CREATING WITH INTENTION
+</footer>
+
+</body>
+</html>
+```

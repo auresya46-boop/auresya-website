@@ -1,0 +1,644 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURESYA | Independent Creative Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --coffee: #30221c;
+  --deep: #241914;
+  --brown: #806650;
+  --mocha: #b69a7d;
+  --beige: #e9ddcc;
+  --ivory: #f7f3ed;
+  --white: #fffdf9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--coffee);
+  font-family: 'DM Sans', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  width: 100%;
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--ivory);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  color: var(--brown);
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--mocha);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  background:
+    linear-gradient(90deg, rgba(36,25,20,.88), rgba(36,25,20,.25)),
+    url("images/auresya.png.png") center/cover no-repeat;
+  color: var(--white);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+  color: var(--beige);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 9vw, 105px);
+  font-weight: 400;
+  line-height: .95;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  font-style: italic;
+  color: var(--beige);
+}
+
+.hero p {
+  max-width: 430px;
+  line-height: 1.9;
+  font-size: 14px;
+  color: #eee4d8;
+  margin-bottom: 35px;
+}
+
+.main-btn {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 1px solid var(--beige);
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: var(--beige);
+  color: var(--coffee);
+}
+
+/* EXPERTISE */
+
+.expertise {
+  padding: 110px 10%;
+  background: var(--white);
+}
+
+.section-top {
+  text-align: center;
+  margin-bottom: 65px;
+}
+
+.small-title {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--brown);
+  margin-bottom: 18px;
+}
+
+.section-top h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 65px);
+  font-weight: 500;
+}
+
+.section-top p {
+  color: #82766d;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #ded4c8;
+  border: 1px solid #ded4c8;
+}
+
+.expertise-card {
+  background: var(--white);
+  padding: 40px 30px;
+  min-height: 190px;
+  transition: .3s;
+}
+
+.expertise-card:hover {
+  background: var(--ivory);
+}
+
+.number {
+  color: var(--mocha);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.expertise-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.expertise-card p {
+  color: #82766d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.projects {
+  padding: 110px 10%;
+  background: var(--beige);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.project-card {
+  min-height: 330px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--ivory);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-card:nth-child(2) {
+  background: #d8c6b2;
+}
+
+.project-card:nth-child(3) {
+  background: #b69a7d;
+  color: var(--white);
+}
+
+.project-card:nth-child(4) {
+  background: var(--coffee);
+  color: var(--white);
+}
+
+.project-category {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.project-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 500;
+}
+
+.project-card p {
+  font-size: 11px;
+  letter-spacing: 1px;
+  opacity: .75;
+}
+
+/* HERITAGE */
+
+.heritage {
+  padding: 100px 10%;
+  text-align: center;
+  background: var(--ivory);
+}
+
+.heritage-symbol {
+  font-size: 65px;
+  color: var(--mocha);
+  margin-bottom: 25px;
+}
+
+.heritage h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.heritage p {
+  max-width: 550px;
+  margin: auto;
+  color: #82766d;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--deep);
+  color: var(--white);
+  text-align: center;
+  padding: 120px 8%;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact::before {
+  content: "ⵣ";
+  position: absolute;
+  font-size: 260px;
+  color: rgba(255,255,255,.035);
+  right: 5%;
+  top: 10px;
+}
+
+.contact .small-title {
+  color: var(--mocha);
+}
+
+.contact h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 7vw, 80px);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.contact h2 span {
+  color: var(--mocha);
+  font-style: italic;
+}
+
+.contact p {
+  color: #d1c2b4;
+  font-size: 14px;
+  margin-bottom: 35px;
+}
+
+.contact-btn {
+  display: inline-block;
+  border: 1px solid var(--mocha);
+  padding: 17px 35px;
+  color: var(--white);
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.contact-btn:hover {
+  background: var(--mocha);
+  color: var(--deep);
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding: 25px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #b8a99c;
+  font-size: 11px;
+}
+
+footer .footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--white);
+  font-size: 23px;
+  letter-spacing: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+  header {
+    padding: 20px 5%;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    min-height: 550px;
+    padding: 60px 7%;
+  }
+
+  .expertise,
+  .projects {
+    padding: 75px 7%;
+  }
+
+  .expertise-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .expertise-card {
+    padding: 25px 18px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 260px;
+  }
+
+  .heritage {
+    padding: 75px 7%;
+  }
+
+  .contact {
+    padding: 90px 7%;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .expertise-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a href="index.html" class="logo">
+    AURESYA <span>ⵣ</span>
+  </a>
+
+  <!-- MAIN NAVIGATION -->
+
+  <nav>
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="services.html">SERVICES</a>
+    <a href="portfolio.html">PORTFOLIO</a>
+    <a href="contact.html">CONTACT</a>
+  </nav>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">
+      INDEPENDENT CREATIVE STUDIO
+    </div>
+
+    <h1>
+      Designing<br>
+      <span>Beyond Ordinary.</span>
+    </h1>
+
+    <p>
+      We transform creative visions into meaningful digital
+      experiences through thoughtful design.
+    </p>
+
+    <a href="portfolio.html" class="main-btn">
+      DISCOVER OUR WORK ↗
+    </a>
+
+  </div>
+
+</section>
+
+<section class="expertise" id="services">
+
+  <div class="section-top">
+
+    <div class="small-title">WHAT WE DO</div>
+
+    <h2>Our Expertise</h2>
+
+    <p>
+      Creative solutions designed to make your ideas stand out.
+    </p>
+
+  </div>
+
+  <div class="expertise-grid">
+
+    <div class="expertise-card">
+      <div class="number">01</div>
+      <h3>Brand Identity</h3>
+      <p>Building unique visual identities that tell your story.</p>
+    </div>
+
+    <div class="expertise-card">
+      <div class="number">02</div>
+      <h3>Logo Design</h3>
+      <p>Creating timeless logos with meaning and character.</p>
+    </div>
+
+    <div class="expertise-card">
+      <div class="number">03</div>
+      <h3>Social Media</h3>
+      <p>Designing engaging content for your digital presence.</p>
+    </div>
+
+    <div class="expertise-card">
+      <div class="number">04</div>
+      <h3>CV & Resume</h3>
+      <p>Professional layouts that present your experience beautifully.</p>
+    </div>
+
+    <div class="expertise-card">
+      <div class="number">05</div>
+      <h3>Presentations</h3>
+      <p>Elegant presentations that communicate your ideas clearly.</p>
+    </div>
+
+    <div class="expertise-card">
+      <div class="number">06</div>
+      <h3>Website Design</h3>
+      <p>Thoughtful digital experiences for modern brands.</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="projects" id="portfolio">
+
+  <div class="section-top">
+
+    <div class="small-title">A SELECTION OF OUR WORK</div>
+
+    <h2>Selected Projects</h2>
+
+    <p>
+      A collection of creative concepts and visual explorations.
+    </p>
+
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-category">01 / BRAND IDENTITY</div>
+      <h3>Maison Élégance</h3>
+      <p>Luxury Brand Identity ↗</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-category">02 / EDITORIAL</div>
+      <h3>Less, but better</h3>
+      <p>Editorial Design ↗</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-category">03 / CAMPAIGN</div>
+      <h3>The Art of Living</h3>
+      <p>Creative Campaign ↗</p>
+    </div>
+
+    <div class="project-card">
+      <div class="project-category">04 / DIGITAL</div>
+      <h3>A New Perspective</h3>
+      <p>Digital Experience ↗</p>
+    </div>
+
+  </div>
+
+</section>
+
+<section class="heritage" id="about">
+
+  <div class="heritage-symbol">ⵣ</div>
+
+  <div class="small-title">OUR PHILOSOPHY</div>
+
+  <h2>
+    Rooted in Meaning.<br>
+    Created for Tomorrow.
+  </h2>
+
+  <p>
+    AURESYA is a creative space inspired by identity,
+    simplicity and timeless aesthetics. We believe every
+    detail has a story and every idea deserves to be seen.
+  </p>
+
+</section>
+
+<section class="contact" id="contact">
+
+  <div class="small-title">HAVE AN IDEA?</div>
+
+  <h2>
+    Let's create<br>
+    <span>something.</span>
+  </h2>
+
+  <p>
+    Have a project in mind? Let's bring it to life.
+  </p>
+
+  <a class="contact-btn"
+     href="mailto:auresya46@gmail.com?subject=Start%20a%20Project">
+
+    START A PROJECT ↗
+
+  </a>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="footer-logo">AURESYA ⵣ</div>
+
+  <div>© 2026 AURESYA. ALL RIGHTS RESERVED.</div>
+
+  <div>CREATED WITH INTENTION.</div>
+
+</footer>
+
+</body>
+</html>
