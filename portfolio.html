@@ -1,703 +1,310 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio | AURESYA</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | AURESYA Studio</title>
+  <link rel="stylesheet" href="style.css">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    .portfolio-intro {
+      max-width: 680px;
+    }
 
-<style>
-:root {
-  --black: #100D0B;
-  --dark: #1C1511;
-  --coffee: #302018;
-  --brown: #493020;
-  --gold: #B89562;
-  --gold-light: #D5B982;
-  --cream: #EADBC8;
-  --muted: #A99A89;
-}
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #e9e1d6;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
 
-html { scroll-behavior:smooth; }
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 40px rgba(65, 48, 32, .10);
+    }
 
-body {
-  background:var(--black);
-  color:var(--cream);
-  font-family:'DM Sans',sans-serif;
-}
+    .project-art {
+      position: relative;
+      height: 280px;
+      overflow: hidden;
+      background: #eee8df;
+    }
 
-a { color:inherit; text-decoration:none; }
+    .project-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
 
-header {
-  min-height:85px;
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid rgba(184,149,98,.25);
-  background:var(--dark);
-}
+    .project-card:hover .project-art img {
+      transform: scale(1.05);
+    }
 
-.logo {
-  font-family:'Cormorant Garamond',serif;
-  font-size:29px;
-  letter-spacing:3px;
-}
+    .project-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: rgba(255,255,255,.92);
+      padding: 8px 13px;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
 
-.logo span { color:var(--gold); }
+    .project-info {
+      padding: 25px;
+    }
 
-nav {
-  display:flex;
-  gap:27px;
-  flex-wrap:wrap;
-}
+    .project-info .tag {
+      color: #9a7954;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
 
-nav a {
-  font-size:10px;
-  letter-spacing:1.5px;
-  color:#C7B7A5;
-  transition:.3s;
-}
+    .project-info h3 {
+      margin: 12px 0 9px;
+      font-size: 27px;
+    }
 
-nav a:hover,
-nav a.active { color:var(--gold-light); }
+    .project-info p {
+      color: #81776d;
+      line-height: 1.8;
+      font-size: 14px;
+    }
 
-.hero {
-  min-height:440px;
-  padding:110px 9% 80px;
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-}
+    .project-link {
+      display: inline-block;
+      margin-top: 15px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: #98754e;
+      text-transform: uppercase;
+    }
 
-.hero:before {
-  content:"";
-  position:absolute;
-  width:380px;
-  height:380px;
-  border:1px solid rgba(184,149,98,.12);
-  border-radius:50%;
-  left:50%;
-  top:40px;
-  transform:translateX(-50%);
-}
+    .demo-label {
+      display: inline-block;
+      margin-top: 10px;
+      color: #8b8176;
+      font-size: 11px;
+    }
 
-.eyebrow {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:5px;
-  margin-bottom:27px;
-}
+    @media(max-width: 700px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
 
-.hero h1 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(62px,10vw,112px);
-  font-weight:400;
-  line-height:.95;
-  letter-spacing:2px;
-  position:relative;
-}
-
-.hero h1 em {
-  color:var(--gold-light);
-  font-weight:400;
-}
-
-.gold-line {
-  width:75px;
-  height:1px;
-  background:var(--gold);
-  margin:32px auto;
-}
-
-.hero p {
-  max-width:430px;
-  margin:auto;
-  font-family:'Cormorant Garamond',serif;
-  font-size:21px;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-.collection {
-  padding:45px 9% 115px;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:65px;
-}
-
-.section-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-size:42px;
-  font-weight:400;
-}
-
-.section-heading p {
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:2px;
-  margin-top:12px;
-}
-
-.envelope-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:75px 45px;
-}
-
-.envelope-card {
-  text-align:center;
-  cursor:pointer;
-  transition:transform .4s;
-}
-
-.envelope-card:hover { transform:translateY(-10px); }
-
-.envelope {
-  height:220px;
-  position:relative;
-  background:linear-gradient(145deg,#493222,#24170F);
-  border:1px solid rgba(184,149,98,.65);
-  box-shadow:0 15px 35px rgba(0,0,0,.35);
-  overflow:hidden;
-  transition:.4s;
-}
-
-.envelope:before {
-  content:"";
-  position:absolute;
-  inset:10px;
-  border:1px solid rgba(213,185,130,.35);
-  pointer-events:none;
-}
-
-.envelope:after {
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:100%;
-  height:70%;
-  background:linear-gradient(145deg,transparent 49.5%,rgba(184,149,98,.45) 50%,transparent 50.7%);
-  pointer-events:none;
-}
-
-.envelope-flap {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:55%;
-  background:linear-gradient(160deg,#65452E,#352218);
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  border-bottom:1px solid var(--gold);
-  z-index:2;
-  transition:transform .6s;
-  transform-origin:top;
-}
-
-.seal {
-  width:49px;
-  height:49px;
-  border-radius:50%;
-  position:absolute;
-  z-index:3;
-  left:50%;
-  top:53%;
-  transform:translate(-50%,-50%);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:radial-gradient(circle,#D5B982,#8B653C);
-  color:#24170F;
-  border:2px solid #E6CEA0;
-  box-shadow:0 3px 15px rgba(0,0,0,.5);
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-}
-
-.envelope-number {
-  position:absolute;
-  bottom:22px;
-  left:0;
-  width:100%;
-  text-align:center;
-  color:var(--gold-light);
-  font-size:9px;
-  letter-spacing:3px;
-  z-index:1;
-}
-
-.envelope-card:hover .envelope {
-  border-color:var(--gold-light);
-  box-shadow:0 18px 45px rgba(184,149,98,.12);
-}
-
-.envelope-card:hover .envelope-flap {
-  transform:rotateX(25deg);
-}
-
-.card-title {
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  font-weight:500;
-  margin-top:24px;
-  letter-spacing:1px;
-}
-
-.card-subtitle {
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:8px;
-}
-
-.open-label {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:15px;
-  display:block;
-}
-
-/* Gallery */
-
-.gallery-view {
-  position:fixed;
-  inset:0;
-  z-index:20;
-  background:rgba(12,9,7,.97);
-  overflow-y:auto;
-  display:none;
-  padding:35px 7% 70px;
-}
-
-.gallery-view.show {
-  display:block;
-  animation:fadeIn .4s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity:0; }
-  to { opacity:1; }
-}
-
-.gallery-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid rgba(184,149,98,.35);
-  padding-bottom:22px;
-  margin-bottom:45px;
-}
-
-.gallery-top span {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:3px;
-}
-
-.close-gallery {
-  background:none;
-  border:1px solid var(--gold);
-  color:var(--gold-light);
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  font-size:23px;
-  cursor:pointer;
-}
-
-.gallery-title {
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(38px,7vw,70px);
-  font-weight:400;
-  text-align:center;
-}
-
-.gallery-desc {
-  text-align:center;
-  color:var(--muted);
-  margin:12px 0 50px;
-  font-size:12px;
-}
-
-.gallery-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-
-.work-image {
-  min-height:270px;
-  background:linear-gradient(140deg,#493323,#21150F);
-  border:1px solid rgba(184,149,98,.3);
-  overflow:hidden;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.work-image img {
-  width:100%;
-  height:270px;
-  object-fit:cover;
-  transition:.5s;
-}
-
-.work-image:hover img { transform:scale(1.05); }
-
-.work-placeholder {
-  color:var(--gold-light);
-  font-family:'Cormorant Garamond',serif;
-  font-size:24px;
-  text-align:center;
-  padding:20px;
-}
-
-.work-placeholder small {
-  display:block;
-  color:var(--muted);
-  font:9px 'DM Sans',sans-serif;
-  letter-spacing:2px;
-  margin-top:12px;
-}
-
-.gallery-tip {
-  text-align:center;
-  margin-top:40px;
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-}
-
-.image-viewer {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.96);
-  z-index:30;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:35px;
-}
-
-.image-viewer.show { display:flex; }
-
-.image-viewer img {
-  max-width:100%;
-  max-height:85vh;
-  object-fit:contain;
-}
-
-.viewer-close {
-  position:absolute;
-  right:30px;
-  top:20px;
-  background:none;
-  border:0;
-  color:white;
-  font-size:35px;
-  cursor:pointer;
-}
-
-footer {
-  border-top:1px solid rgba(184,149,98,.25);
-  padding:30px 7%;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:20px;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1.5px;
-  background:var(--black);
-}
-
-footer strong {
-  color:var(--cream);
-  font-family:'Cormorant Garamond',serif;
-  font-size:22px;
-}
-
-@media(max-width:850px) {
-  .envelope-grid { grid-template-columns:repeat(2,1fr); }
-  .gallery-grid { grid-template-columns:repeat(2,1fr); }
-}
-
-@media(max-width:550px) {
-  header { flex-direction:column; gap:18px; }
-  nav { justify-content:center; gap:13px; }
-  nav a { font-size:9px; }
-  .hero { padding:85px 6% 65px; }
-  .collection { padding:40px 7% 80px; }
-  .envelope-grid { grid-template-columns:1fr; gap:48px; }
-  .envelope { max-width:370px; width:100%; margin:auto; }
-  .gallery-grid { grid-template-columns:1fr; }
-  .gallery-view { padding:25px 6% 50px; }
-  footer { text-align:center; justify-content:center; }
-}
-</style>
+      .project-art {
+        height: 230px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="index.html" class="logo">AURESYA <span>ⵣ</span></a>
+<div class="topline"></div>
 
-  <nav>
-    <a href="index.html">HOME</a>
-    <a href="about.html">ABOUT</a>
-    <a href="services.html">SERVICES</a>
-    <a href="portfolio.html" class="active">PORTFOLIO</a>
-    <a href="contact.html">CONTACT</a>
-  </nav>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      AURESYA <span>ⵣ</span>
+      <small>INDEPENDENT CREATIVE STUDIO</small>
+    </a>
+
+    <button class="menu-btn" aria-label="Open navigation">MENU ☰</button>
+
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a class="active" href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <div class="eyebrow">AURESYA · CREATIVE ARCHIVE</div>
-  <h1>The Art of<br><em>Creation.</em></h1>
-  <div class="gold-line"></div>
-  <p>An archive of ideas, crafted with intention.</p>
-</section>
+  <section class="page-hero">
+    <div class="wrap portfolio-intro">
+      <div class="eyebrow">Selected concepts & digital experiences</div>
+      <h1>Ideas across <em>industries.</em></h1>
+      <p>
+        Explore our demonstration projects and discover the digital
+        experiences AURESYA can create for different businesses,
+        professionals and organizations.
+      </p>
+    </div>
+  </section>
 
-<section class="collection">
-  <div class="section-heading">
-    <div class="eyebrow">THE COLLECTION</div>
-    <h2>Explore the Archive</h2>
-    <p>SELECT A COLLECTION TO DISCOVER</p>
-  </div>
+  <section class="section">
+    <div class="wrap">
 
-  <div class="envelope-grid">
+      <div class="portfolio-grid">
 
-    <article class="envelope-card" data-category="branding">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 01</div>
+        <!-- PROJECT 01 -->
+        <a href="project-business.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000"
+                 alt="Modern fashion store">
+            <span class="project-number">01</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">Business & Shops</span>
+            <h3>Maison Élégance</h3>
+            <p>A refined website concept for a fashion boutique and retail business.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 02 -->
+        <a href="project-healthcare.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1000"
+                 alt="Modern dental clinic">
+            <span class="project-number">02</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">Healthcare</span>
+            <h3>DENTAL CARE</h3>
+            <p>A professional dental clinic website with services and appointment information.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 03 -->
+        <a href="project-education.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000"
+                 alt="Education and learning">
+            <span class="project-number">03</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">Education</span>
+            <h3>EduSpace</h3>
+            <p>A modern educational platform concept for teachers, schools and students.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 04 -->
+        <a href="project-store.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000"
+                 alt="Online fashion store">
+            <span class="project-number">04</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">E-commerce</span>
+            <h3>Atelier Store</h3>
+            <p>An elegant online shopping experience with product collections and details.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 05 -->
+        <a href="project-app.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1000"
+                 alt="Business management dashboard">
+            <span class="project-number">05</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">Digital Systems</span>
+            <h3>ManagePro</h3>
+            <p>A management dashboard concept for organizing business operations and data.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
+        <!-- PROJECT 06 -->
+        <a href="project-branding.html" class="project-card">
+          <div class="project-art">
+            <img src="https://images.unsplash.com/photo-1634942536790-253d7f7a1c3b?w=1000"
+                 alt="Brand identity and visual design">
+            <span class="project-number">06</span>
+          </div>
+          <div class="project-info">
+            <span class="tag">Creative Design</span>
+            <h3>Studio Identity</h3>
+            <p>A visual identity and interface design concept for a modern creative brand.</p>
+            <span class="project-link">Explore project ↗</span>
+            <br>
+            <span class="demo-label">Demonstration project</span>
+          </div>
+        </a>
+
       </div>
-      <h3 class="card-title">Brand Stories</h3>
-      <p class="card-subtitle">BRANDING & IDENTITY</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
 
-    <article class="envelope-card" data-category="logos">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 02</div>
+      <p class="notice" style="margin-top:35px;">
+        These are demonstration concepts created to present
+        AURESYA's design and development capabilities.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <div class="eyebrow">Have a project in mind?</div>
+        <h2>Your idea could be <em>next.</em></h2>
+        <p>Let's create a digital experience that fits your business and your audience.</p>
       </div>
-      <h3 class="card-title">Signature Marks</h3>
-      <p class="card-subtitle">LOGO DESIGN</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
-
-    <article class="envelope-card" data-category="social">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 03</div>
-      </div>
-      <h3 class="card-title">Visual Journal</h3>
-      <p class="card-subtitle">SOCIAL MEDIA DESIGN</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
-
-    <article class="envelope-card" data-category="documents">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 04</div>
-      </div>
-      <h3 class="card-title">Creative Documents</h3>
-      <p class="card-subtitle">CV & PRESENTATIONS</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
-
-    <article class="envelope-card" data-category="web">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 05</div>
-      </div>
-      <h3 class="card-title">Digital Spaces</h3>
-      <p class="card-subtitle">WEB & UI DESIGN</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
-
-    <article class="envelope-card" data-category="experiments">
-      <div class="envelope">
-        <div class="envelope-flap"></div>
-        <div class="seal">ⵣ</div>
-        <div class="envelope-number">COLLECTION Nº 06</div>
-      </div>
-      <h3 class="card-title">Art & Experiments</h3>
-      <p class="card-subtitle">CREATIVE EXPLORATION</p>
-      <span class="open-label">OPEN COLLECTION ↗</span>
-    </article>
-
-  </div>
-</section>
+      <a class="btn" href="contact.html">Start a project ↗</a>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  <strong>AURESYA ⵣ</strong>
-  <span>AN INDEPENDENT CREATIVE STUDIO</span>
-  <span>© 2026 AURESYA</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand footer-brand" href="index.html">
+          AURESYA ⵣ
+          <small>INDEPENDENT CREATIVE STUDIO</small>
+        </a>
+        <p>Thoughtful digital experiences, crafted with clarity, purpose and a distinctive point of view.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <span>© <span id="year"></span> AURESYA Studio. All rights reserved.</span>
+      <span>Designed with intention.</span>
+    </div>
+  </div>
 </footer>
 
-<div class="gallery-view" id="gallery">
-  <div class="gallery-top">
-    <span>AURESYA · PRIVATE COLLECTION</span>
-    <button class="close-gallery" id="closeGallery" aria-label="Close gallery">×</button>
-  </div>
-
-  <h2 class="gallery-title" id="galleryTitle"></h2>
-  <p class="gallery-desc" id="galleryDescription"></p>
-
-  <div class="gallery-grid" id="galleryGrid"></div>
-
-  <p class="gallery-tip">
-    A selection of creative work.<br>
-    Each image can be opened for a closer look.
-  </p>
-</div>
-
-<div class="image-viewer" id="viewer">
-  <button class="viewer-close" id="closeViewer" aria-label="Close image">×</button>
-  <img id="viewerImage" src="" alt="Selected project">
-</div>
-
-<script>
-const collections = {
-  branding: {
-    title: "Brand Stories",
-    description: "Visual identities shaped with character and intention.",
-    folder: "branding",
-    count: 6
-  },
-  logos: {
-    title: "Signature Marks",
-    description: "Distinctive symbols and memorable identities.",
-    folder: "logos",
-    count: 6
-  },
-  social: {
-    title: "Visual Journal",
-    description: "A curated collection of social media designs.",
-    folder: "social",
-    count: 6
-  },
-  documents: {
-    title: "Creative Documents",
-    description: "Professional layouts, presentations and documents.",
-    folder: "documents",
-    count: 6
-  },
-  web: {
-    title: "Digital Spaces",
-    description: "Digital experiences and web design explorations.",
-    folder: "web",
-    count: 6
-  },
-  experiments: {
-    title: "Art & Experiments",
-    description: "Creative explorations and visual experiments.",
-    folder: "experiments",
-    count: 6
-  }
-};
-
-const gallery = document.getElementById("gallery");
-const galleryGrid = document.getElementById("galleryGrid");
-const viewer = document.getElementById("viewer");
-const viewerImage = document.getElementById("viewerImage");
-
-document.querySelectorAll(".envelope-card").forEach(card => {
-  card.addEventListener("click", () => {
-    const key = card.dataset.category;
-    const data = collections[key];
-
-    if (!data) return;
-
-    document.getElementById("galleryTitle").textContent = data.title;
-    document.getElementById("galleryDescription").textContent = data.description;
-
-    galleryGrid.innerHTML = "";
-
-    for (let i = 1; i <= data.count; i++) {
-      const file = `images/portfolio/${data.folder}/${i}.jpg`;
-
-      const item = document.createElement("div");
-      item.className = "work-image";
-
-      const img = document.createElement("img");
-      img.src = file;
-      img.alt = `${data.title} project ${i}`;
-      img.loading = "lazy";
-
-      img.onerror = () => {
-        item.innerHTML = `
-          <div class="work-placeholder">
-            PROJECT ${String(i).padStart(2, "0")}
-            <small>ADD YOUR IMAGE HERE</small>
-          </div>`;
-      };
-
-      item.appendChild(img);
-
-      item.addEventListener("click", () => {
-        if (img.complete && img.naturalWidth > 0) {
-          viewerImage.src = img.src;
-          viewer.classList.add("show");
-        }
-      });
-
-      galleryGrid.appendChild(item);
-    }
-
-    gallery.classList.add("show");
-    document.body.style.overflow = "hidden";
-  });
-});
-
-function closeGallery() {
-  gallery.classList.remove("show");
-  document.body.style.overflow = "";
-}
-
-document.getElementById("closeGallery").addEventListener("click", closeGallery);
-
-document.getElementById("closeViewer").addEventListener("click", () => {
-  viewer.classList.remove("show");
-  viewerImage.src = "";
-});
-
-viewer.addEventListener("click", event => {
-  if (event.target === viewer) {
-    viewer.classList.remove("show");
-    viewerImage.src = "";
-  }
-});
-
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    viewer.classList.remove("show");
-    viewerImage.src = "";
-    closeGallery();
-  }
-});
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>

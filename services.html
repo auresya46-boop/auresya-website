@@ -1,563 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services — AURESYA</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --bg: #EDE2D3;
-  --cream: #F8F3EB;
-  --brown: #38251B;
-  --muted: #8C7563;
-  --accent: #A77C56;
-  --line: #D6C6B4;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--brown);
-  font-family: 'DM Sans', sans-serif;
-}
-
-a { color: inherit; text-decoration: none; }
-
-header {
-  min-height: 88px;
-  padding: 18px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  letter-spacing: 3px;
-  font-weight: 600;
-}
-
-.logo span { color: var(--accent); }
-
-nav {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  font-weight: 600;
-  transition: .3s;
-}
-
-nav a:hover,
-nav a.active {
-  color: var(--accent);
-}
-
-.menu-label {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-
-.hero {
-  padding: 105px 9% 85px;
-  position: relative;
-  overflow: hidden;
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 28px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(65px, 11vw, 145px);
-  line-height: .95;
-  font-weight: 500;
-  letter-spacing: -5px;
-}
-
-.hero h1 em {
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.hero-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-top: 65px;
-  gap: 30px;
-}
-
-.hero-bottom p {
-  max-width: 390px;
-  color: var(--muted);
-  line-height: 1.9;
-  font-size: 13px;
-}
-
-.scroll-note {
-  font-size: 10px;
-  letter-spacing: 2px;
-  white-space: nowrap;
-}
-
-.symbol {
-  position: absolute;
-  right: 10%;
-  top: 90px;
-  font-size: 150px;
-  color: rgba(167,124,86,.12);
-  font-family: serif;
-  pointer-events: none;
-}
-
-.services {
-  padding: 75px 9% 110px;
-  background: var(--cream);
-}
-
-.section-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  margin-bottom: 45px;
-  gap: 20px;
-}
-
-.section-top h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 5vw, 53px);
-  font-weight: 500;
-}
-
-.section-top p {
-  color: var(--muted);
-  font-size: 12px;
-  max-width: 230px;
-  line-height: 1.8;
-}
-
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border-top: 1px solid var(--line);
-}
-
-.service-card {
-  padding: 38px 30px 40px 0;
-  border-bottom: 1px solid var(--line);
-  transition: .35s ease;
-  position: relative;
-}
-
-.service-card:nth-child(odd) {
-  border-right: 1px solid var(--line);
-}
-
-.service-card:nth-child(even) {
-  padding-left: 35px;
-}
-
-.service-card:hover {
-  background: #F1E7DA;
-  padding-left: 18px;
-}
-
-.service-card:nth-child(even):hover {
-  padding-left: 45px;
-}
-
-.card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 45px;
-}
-
-.number {
-  color: var(--accent);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.arrow {
-  font-size: 23px;
-  transition: .3s;
-}
-
-.service-card:hover .arrow {
-  transform: rotate(45deg);
-}
-
-.service-card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(25px, 3.5vw, 39px);
-  font-weight: 500;
-  margin-bottom: 14px;
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  max-width: 390px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 23px;
-}
-
-.tags span {
-  border: 1px solid var(--line);
-  border-radius: 30px;
-  padding: 7px 12px;
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: .5px;
-}
-
-.statement {
-  padding: 110px 9%;
-  text-align: center;
-}
-
-.statement .eyebrow { margin-bottom: 25px; }
-
-.statement h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(38px, 6vw, 75px);
-  line-height: 1.2;
-  font-weight: 500;
-  max-width: 850px;
-  margin: auto;
-}
-
-.statement h2 em { color: var(--accent); }
-
-.statement a {
-  display: inline-block;
-  margin-top: 40px;
-  padding: 17px 30px;
-  background: var(--brown);
-  color: var(--cream);
-  font-size: 10px;
-  letter-spacing: 2px;
-  transition: .3s;
-}
-
-.statement a:hover {
-  background: var(--accent);
-  transform: translateY(-4px);
-}
-
-footer {
-  padding: 30px 7%;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-footer strong {
-  font-family: 'Playfair Display', serif;
-  color: var(--brown);
-  font-size: 18px;
-  letter-spacing: 2px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  animation: appear .8s ease forwards;
-}
-
-@keyframes appear {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media(max-width: 850px) {
-  header {
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  nav {
-    gap: 17px;
-  }
-}
-
-@media(max-width: 700px) {
-  header {
-    padding: 18px 5%;
-    justify-content: center;
-  }
-
-  nav {
-    width: 100%;
-    justify-content: center;
-    gap: 17px;
-  }
-
-  nav a { font-size: 9px; }
-
-  .menu-label { display: none; }
-
-  .hero { padding: 85px 7% 65px; }
-
-  .hero h1 { letter-spacing: -3px; }
-
-  .symbol {
-    font-size: 100px;
-    right: 5%;
-    top: 65px;
-  }
-
-  .hero-bottom {
-    align-items: start;
-    flex-direction: column;
-    margin-top: 40px;
-  }
-
-  .services { padding: 65px 7%; }
-
-  .section-top {
-    align-items: start;
-    flex-direction: column;
-  }
-
-  .service-grid { grid-template-columns: 1fr; }
-
-  .service-card,
-  .service-card:nth-child(even) {
-    padding: 30px 5px 35px;
-    border-right: none;
-  }
-
-  .service-card:hover,
-  .service-card:nth-child(even):hover {
-    padding-left: 12px;
-  }
-
-  .card-head { margin-bottom: 30px; }
-
-  .statement { padding: 80px 7%; }
-
-  footer {
-    flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | AURESYA Studio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header>
-  <a class="logo" href="index.html">AURESYA <span>ⵣ</span></a>
+<div class="topline"></div>
 
-  <nav>
-    <a href="index.html">HOME</a>
-    <a href="about.html">ABOUT</a>
-    <a href="services.html" class="active">SERVICES</a>
-    <a href="portfolio.html">PORTFOLIO</a>
-    <a href="contact.html">CONTACT</a>
-  </nav>
-
-  <span class="menu-label">CREATIVE STUDIO</span>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html">AURESYA <span>ⵣ</span><small>INDEPENDENT CREATIVE STUDIO</small></a>
+    <button class="menu-btn" aria-label="Open navigation">MENU ☰</button>
+    <nav class="navlinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a class="active" href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
-  <span class="symbol">ⵣ</span>
-  <div class="eyebrow reveal">OUR EXPERTISE · 2026</div>
-
-  <h1 class="reveal">
-    What we<br>
-    <em>do.</em>
-  </h1>
-
-  <div class="hero-bottom reveal">
-    <p>
-      Thoughtful design. Clear ideas. Meaningful digital experiences.
-      We create visual identities and digital solutions that help
-      brands express who they are.
-    </p>
-    <span class="scroll-note">SCROLL TO EXPLORE ↓</span>
-  </div>
-</section>
-
-<section class="services">
-  <div class="section-top">
-    <div>
-      <div class="eyebrow">WHAT WE OFFER</div>
-      <h2>Designed with purpose.</h2>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Our services</div>
+      <h1>Digital solutions,<br><em>thoughtfully made.</em></h1>
+      <p>
+        Flexible creative and technical services for businesses,
+        professionals, educators and organizations across different industries.
+      </p>
     </div>
-    <p>
-      A considered collection of creative services,
-      built to bring your ideas to life.
-    </p>
-  </div>
+  </section>
 
-  <div class="service-grid">
+  <section class="section">
+    <div class="wrap">
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">01 / IDENTITY</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>Brand Identity</h3>
-      <p>
-        Building distinctive visual identities that communicate
-        your brand's personality, values and vision.
-      </p>
-      <div class="tags">
-        <span>Visual Direction</span>
-        <span>Brand Strategy</span>
-        <span>Identity Systems</span>
-      </div>
-    </article>
+      <div class="grid3">
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">02 / DESIGN</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>Logo Design</h3>
-      <p>
-        Creating memorable marks and refined symbols
-        that make your business instantly recognizable.
-      </p>
-      <div class="tags">
-        <span>Logo Concepts</span>
-        <span>Typography</span>
-        <span>Brand Marks</span>
-      </div>
-    </article>
+        <div class="service-card">
+          <span class="number">01</span>
+          <h3>Website Design & Development</h3>
+          <p>Business websites, portfolios, clinic websites, restaurant pages, landing pages and custom multi-page websites.</p>
+        </div>
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">03 / SOCIAL</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>Social Media Design</h3>
-      <p>
-        Thoughtful content and cohesive layouts that give
-        your social presence a distinctive visual language.
-      </p>
-      <div class="tags">
-        <span>Social Posts</span>
-        <span>Templates</span>
-        <span>Campaigns</span>
-      </div>
-    </article>
+        <div class="service-card">
+          <span class="number">02</span>
+          <h3>Web Applications</h3>
+          <p>Custom browser-based tools, dashboards, booking flows, management interfaces and internal platforms.</p>
+        </div>
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">04 / PERSONAL</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>CV & Resume Design</h3>
-      <p>
-        Elegant, professional documents that present
-        your experience with clarity and confidence.
-      </p>
-      <div class="tags">
-        <span>CV Design</span>
-        <span>Layouts</span>
-        <span>Personal Branding</span>
-      </div>
-    </article>
+        <div class="service-card">
+          <span class="number">03</span>
+          <h3>Mobile Applications</h3>
+          <p>Mobile app planning and interface design for useful, accessible experiences on the go.</p>
+        </div>
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">05 / PRESENTATION</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>Presentations</h3>
-      <p>
-        Beautifully structured presentations that turn
-        information into clear and engaging stories.
-      </p>
-      <div class="tags">
-        <span>Pitch Decks</span>
-        <span>Business Slides</span>
-        <span>Layouts</span>
-      </div>
-    </article>
+        <div class="service-card">
+          <span class="number">04</span>
+          <h3>UI/UX Design</h3>
+          <p>User journeys, wireframes and polished interfaces designed around real people and tasks.</p>
+        </div>
 
-    <article class="service-card">
-      <div class="card-head">
-        <span class="number">06 / DIGITAL</span>
-        <span class="arrow">↗</span>
-      </div>
-      <h3>Website Design</h3>
-      <p>
-        Modern digital experiences with considered layouts,
-        intuitive navigation and a strong visual presence.
-      </p>
-      <div class="tags">
-        <span>Web Design</span>
-        <span>UI Design</span>
-        <span>Digital Experience</span>
-      </div>
-    </article>
+        <div class="service-card">
+          <span class="number">05</span>
+          <h3>Brand Identity</h3>
+          <p>Visual direction, colors, typography and cohesive brand assets that create recognition.</p>
+        </div>
 
-  </div>
-</section>
+        <div class="service-card">
+          <span class="number">06</span>
+          <h3>Digital Support & Maintenance</h3>
+          <p>Content updates, improvements, troubleshooting and ongoing care for digital projects.</p>
+        </div>
 
-<section class="statement">
-  <div class="eyebrow">HAVE SOMETHING IN MIND?</div>
-  <h2>
-    Let's make something<br>
-    <em>remarkable.</em>
-  </h2>
-  <a href="mailto:auresya46@gmail.com?subject=Start%20a%20Project">
-    START A PROJECT ↗
-  </a>
-</section>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap">
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How we work</div>
+          <h2>A clear path from idea <em>to launch.</em></h2>
+        </div>
+        <p>Each project is different, but a thoughtful process helps keep the work focused and collaborative.</p>
+      </div>
+
+      <div class="grid3">
+
+        <div class="value-card">
+          <span class="number">01</span>
+          <h3>Discover</h3>
+          <p>We learn about your goals, audience, needs and project scope.</p>
+        </div>
+
+        <div class="value-card">
+          <span class="number">02</span>
+          <h3>Design & Build</h3>
+          <p>We shape the structure, visual direction and core experience, then develop it.</p>
+        </div>
+
+        <div class="value-card">
+          <span class="number">03</span>
+          <h3>Review & Launch</h3>
+          <p>We refine the details, prepare the project for launch and discuss next steps.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-inner">
+      <div>
+        <div class="eyebrow">Not sure what you need?</div>
+        <h2>Let's find the right <em>solution.</em></h2>
+        <p>Share your idea and we can define the best approach together.</p>
+      </div>
+      <a class="btn" href="contact.html">Discuss your project ↗</a>
+    </div>
+  </section>
 
 </main>
 
-<footer>
-  <strong>AURESYA ⵣ</strong>
-  <span>INDEPENDENT CREATIVE STUDIO</span>
-  <span>© 2026 AURESYA. ALL RIGHTS RESERVED.</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand footer-brand" href="index.html">AURESYA ⵣ<small>INDEPENDENT CREATIVE STUDIO</small></a>
+        <p>Thoughtful digital experiences, crafted with clarity, purpose and a distinctive point of view.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="contact.html">Get in touch</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> AURESYA Studio. All rights reserved.</span>
+      <span>Designed with intention.</span>
+    </div>
+  </div>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
